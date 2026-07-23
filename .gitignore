@@ -1,0 +1,24 @@
+# Ambientes Virtuais (Virtual Environments)
+venv/
+ven/
+env/
+.venv/
+
+# Cache do Python
+__pycache__/
+*.pyc
+
+# Bancos de Dados Locais
+*.db
+seguranca.db
+
+# Arquivos de Dados Locais / Logs
+*.csv
+registros.csv
+
+# Configurações do VS Code
+.vscode/
+
+# Arquivos de chave/segurança (se houver no futuro)
+*.key
+.env
