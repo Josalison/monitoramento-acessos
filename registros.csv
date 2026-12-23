@@ -1,7 +1,0 @@
-id_cracha,nome,setor,data_hora,ponto_acesso,status
-CR-101,Carlos Silva,TI,2026-07-21 08:15:00,Portaria Principal,Permitido
-CR-102,Ana Souza,Financeiro,2026-07-21 08:20:00,Portaria Principal,Permitido
-CR-103,Marcos Lima,Operações,2026-07-21 23:45:00,Sala do Servidor,Permitido
-CR-104,Desconhecido,Visitante,2026-07-21 02:10:00,Almoxarifado,Negado
-CR-104,Desconhecido,Visitante,2026-07-21 02:11:00,Almoxarifado,Negado
-CR-105,Roberto Alves,Manutenção,2026-07-21 14:30:00,Subestação Elétrica,Permitido

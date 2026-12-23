@@ -1,50 +1,40 @@
-# 🛡️ System Access Security & Automation Pipeline
+# 🛡️ Monitoramento de Acessos com Python, SQLite e Streamlit
 
-Este projeto é uma solução completa de **Automação, Processamento de Dados e Monitoramento de Segurança**. O sistema simula a coleta de logs de catracas/acessos, processa e valida regras de risco em Python, armazena os registros em um banco de dados relacional e disponibiliza um painel interativo para análise de incidentes.
+Projeto de estudo que classifica registros de acesso (crachá, setor, horário e status) por nível de risco e mostra o resultado em um painel. **Os dados são simulados.**
 
----
+## ⚙️ Como funciona
 
-## 🚀 Arquitetura da Solução
+| Etapa | Arquivo | O que faz |
+|---|---|---|
+| Entrada | `01_entrada.py` | Gera o CSV com registros de acesso simulados |
+| Processamento | `02_processamento.py` | Aplica as regras de risco e grava em SQLite |
+| Painel | `03_dashboard.py` | Mostra métricas, gráficos e filtro por nível de risco |
 
-O pipeline de dados é dividido em 3 etapas principais:
+## 🚦 Regras de risco
 
-1. **Entrada de Dados (`01_entrada.py`):** Leitura e validação de registros brutos em formato CSV contendo informações de acesso (crachá, setor, data/hora, status).
-2. **Processamento & Regras de Risco (`02_processamento.py`):**
-   * Avaliação automatizada de horários suspeitos (ex: acessos de madrugada entre 22h e 06h).
-   * Identificação de falhas de acesso e tentativas não autorizadas.
-   * Classificação do **Nível de Alerta** (`NORMAL`, `SUSPEITO`, `CRITICO`).
-   * Persistência dos dados tratados no banco de dados **SQLite** (`seguranca.db`).
-3. **Visualização & Dashboard (`03_dashboard.py`):**
-   * Interface gráfica desenvolvida com **Streamlit** para acompanhamento em tempo real.
-   * Filtros dinâmicos por setor e nível de risco.
-   * Métricas de acessos críticos e distribuição por departamento.
+| Nível | Quando |
+|---|---|
+| `CRITICO` | Acesso negado |
+| `SUSPEITO` | Acesso permitido entre 22h e 6h |
+| `NORMAL` | Demais acessos |
 
----
+## 🛠️ Tecnologias
 
-## 🛠️ Tecnologias Utilizadas
+Python, SQLite, Pandas, Streamlit e Pytest.
 
-* **Linguagem:** Python 3.x
-* **Banco de Dados:** SQLite3
-* **Análise de Dados:** Pandas
-* **Visualização Web:** Streamlit
-* **Controle de Versão:** Git & GitHub
+## 🚀 Como executar
 
----
+Depois de baixar o repositório, na pasta do projeto:
 
-## 📂 Estrutura do Projeto
+```bash
+pip install -r requirements.txt
+python 01_entrada.py
+python 02_processamento.py
+streamlit run 03_dashboard.py
+```
 
-```text
-project_automation/
-│
-├── src/
-│   ├── gerador.py         # Módulo gerador de dados de teste
-│   └── processador.py     # Lógica de negócio e regras de risco de segurança
-│
-├── 01_entrada.py          # Script de carregamento inicial dos logs
-├── 02_processamento.py    # Script de execução do ETL e gravação no SQLite
-├── 03_dashboard.py        # Aplicação interativa Streamlit
-│
-├── registros.csv          # Arquivo de dados brutos
-├── seguranca.db           # Banco de dados SQLite gerado
-└── README.md              # Documentação do projeto
+Para rodar os testes:
 
+```bash
+pytest
+```

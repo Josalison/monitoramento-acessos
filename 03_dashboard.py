@@ -8,7 +8,7 @@ st.set_page_config(
         layout="wide")
 
 st.title("🛡️ Painel de Monitoramento de Acessos")
-st.markdown("**Análise de segurança em tempo real com dados do banco SQLite.**")
+st.markdown("**Análise de acessos com dados simulados, lidos do banco SQLite.**")
 
 def carregar_dados():
     conexao=sqlite3.connect("seguranca.db")
@@ -16,9 +16,6 @@ def carregar_dados():
     df = pd.read_sql_query(query, conexao)
     conexao.close()
     return df
-
-df = carregar_dados()
-st.dataframe(df)
 
 try:
     df_acessos = carregar_dados()
@@ -32,17 +29,19 @@ try:
 
     df_filtrando = df_acessos[df_acessos["nivel_alerta"].isin(alerta_selecionados)]
 
-    col1, col2, col3 = st.columns(3)
+    col1, col2, col3, col4 = st.columns(4)
 
     total = len(df_filtrando)
-    critico = len(df_filtrando[df_filtrando["nivel_alerta"].str.contains("CRITICO")])
+    critico = len(df_filtrando[df_filtrando["nivel_alerta"] == "CRITICO"])
+    suspeitos = len(df_filtrando[df_filtrando["nivel_alerta"] == "SUSPEITO"])
     normais = len(df_filtrando[df_filtrando["nivel_alerta"] =="NORMAL"])
     col1.metric("Total de acessos", total)
     col2.metric("Acessos criticos", critico)
-    col3.metric("Acessos normais", normais)
+    col3.metric("Acessos suspeitos", suspeitos)
+    col4.metric("Acessos normais", normais)
     st.divider()
 
-    colgraf_1, colgraf_2 = columns = st.columns(2)
+    colgraf_1, colgraf_2 = st.columns(2)
 
     with colgraf_1:
         st.subheader("Registro por nivel de riscos")
@@ -60,8 +59,3 @@ try:
 
 except Exception as e:
     st.error(f"Erro ao carregar os dados: {e}")
-
-
-
-
-

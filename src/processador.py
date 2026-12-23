@@ -6,12 +6,13 @@ def criar_alerta(data_hora_str, status):
     data_hora = datetime.strptime(data_hora_str, "%Y-%m-%d %H:%M:%S")
     hora = data_hora.hour
 
-    if status == "negado":
-        return "CRITICO - ACESSO NEGADO"
+    # o CSV traz "Negado"; lower() evita falhar por causa de maiúsculas
+    if status.strip().lower() == "negado":
+        return "CRITICO"
     elif hora >= 22 or hora < 6:
-        return "CRITICO - HORARIO SUSPEITO"
+        return "SUSPEITO"
     else:
-        return "NORMAL - ACESSO PERMITIDO"
+        return "NORMAL"
 
 def processar_salvar(csv_path="registros.csv", db_path="seguranca.db"):
     conexao = sqlite3.connect(db_path)
@@ -29,6 +30,8 @@ def processar_salvar(csv_path="registros.csv", db_path="seguranca.db"):
         nivel_alerta text
         )
     """)
+    # limpa a carga anterior para não duplicar registros ao rodar de novo
+    cursor.execute("DELETE FROM registros_acesso")
 
     with open(csv_path, mode="r", encoding="utf-8") as arquivo:
         leitor_csv = csv.DictReader(arquivo)
